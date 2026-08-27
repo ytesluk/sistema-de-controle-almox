@@ -1,26 +1,394 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------ tema */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --bg: #f3f5f0;
+  --surface: #ffffff;
+  --surface-2: #f9faf6;
+  --border: #e1e5db;
+  --border-strong: #cbd1c1;
+  --text: #161a13;
+  --muted: #676e61;
+  --accent: #4d6135;
+  --accent-hover: #3d4e28;
+  --accent-soft: #e9efdf;
+  --accent-fg: #ffffff;
+  --ring: #4d613555;
+
+  --pendente: #a4650a;
+  --pendente-soft: #fdf1dc;
+  --lancado: #2f6b3c;
+  --lancado-soft: #e3f2e5;
+  --neutro: #5b6470;
+  --neutro-soft: #eaedf1;
+  --perigo: #a32b2b;
+  --perigo-soft: #fbe6e6;
+
+  --sombra: 0 1px 2px #12180e0d, 0 4px 16px -6px #12180e14;
+  --sombra-forte: 0 2px 6px #12180e12, 0 12px 32px -10px #12180e26;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-tema="claro"]) {
+    --bg: #0d100b;
+    --surface: #151913;
+    --surface-2: #1b2018;
+    --border: #262c22;
+    --border-strong: #394132;
+    --text: #e6eae2;
+    --muted: #98a191;
+    --accent: #9dbd6f;
+    --accent-hover: #b2cf85;
+    --accent-soft: #1e2916;
+    --accent-fg: #10160b;
+    --ring: #9dbd6f55;
+
+    --pendente: #e0ae5c;
+    --pendente-soft: #2e2412;
+    --lancado: #7fc78f;
+    --lancado-soft: #16281a;
+    --neutro: #97a2b0;
+    --neutro-soft: #1d2229;
+    --perigo: #ef8686;
+    --perigo-soft: #2c1616;
+
+    --sombra: 0 1px 2px #0000004d, 0 4px 16px -6px #00000066;
+    --sombra-forte: 0 2px 6px #00000059, 0 12px 32px -10px #00000080;
   }
 }
 
+:root[data-tema="escuro"] {
+  --bg: #0d100b;
+  --surface: #151913;
+  --surface-2: #1b2018;
+  --border: #262c22;
+  --border-strong: #394132;
+  --text: #e6eae2;
+  --muted: #98a191;
+  --accent: #9dbd6f;
+  --accent-hover: #b2cf85;
+  --accent-soft: #1e2916;
+  --accent-fg: #10160b;
+  --ring: #9dbd6f55;
+
+  --pendente: #e0ae5c;
+  --pendente-soft: #2e2412;
+  --lancado: #7fc78f;
+  --lancado-soft: #16281a;
+  --neutro: #97a2b0;
+  --neutro-soft: #1d2229;
+  --perigo: #ef8686;
+  --perigo-soft: #2c1616;
+
+  --sombra: 0 1px 2px #0000004d, 0 4px 16px -6px #00000066;
+  --sombra-forte: 0 2px 6px #00000059, 0 12px 32px -10px #00000080;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-borda: var(--border);
+  --color-borda-forte: var(--border-strong);
+  --color-texto: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-pendente: var(--pendente);
+  --color-pendente-soft: var(--pendente-soft);
+  --color-lancado: var(--lancado);
+  --color-lancado-soft: var(--lancado-soft);
+  --color-neutro: var(--neutro);
+  --color-neutro-soft: var(--neutro-soft);
+  --color-perigo: var(--perigo);
+  --color-perigo-soft: var(--perigo-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+/* ------------------------------------------------------------ componentes */
+
+@layer components {
+  .campo {
+    @apply w-full rounded-lg border bg-surface px-3 py-2.5 text-sm text-texto
+           outline-none transition placeholder:text-muted/70;
+    border-color: var(--border-strong);
+  }
+  .campo:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .campo:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  select.campo {
+    @apply cursor-pointer appearance-none pr-9;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+      linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  .rotulo {
+    @apply mb-1.5 block text-[13px] font-medium text-texto;
+  }
+
+  .ajuda {
+    @apply mt-1.5 text-xs text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+           text-sm font-semibold transition select-none
+           disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  .btn-principal {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .btn-principal:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-neutro {
+    @apply border bg-surface text-texto;
+    border-color: var(--border-strong);
+  }
+  .btn-neutro:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--accent);
+  }
+  .btn-perigo {
+    @apply border;
+    color: var(--perigo);
+    background: var(--perigo-soft);
+    border-color: color-mix(in srgb, var(--perigo) 35%, transparent);
+  }
+  .btn-perigo:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--perigo) 18%, var(--perigo-soft));
+  }
+
+  .cartao {
+    @apply rounded-xl border bg-surface;
+    box-shadow: var(--sombra);
+  }
+
+  .etiqueta {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2 py-1
+           text-[11px] font-bold tracking-wide uppercase;
+  }
+
+  .link-sutil {
+    @apply text-muted underline decoration-dotted underline-offset-4 transition;
+  }
+  .link-sutil:hover {
+    color: var(--accent);
+  }
+}
+
+/* Esconde a barra de rolagem horizontal das tabelas sem perder o scroll. */
+.rolagem-suave {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ------------------------------------------------- cores por tipo de documento */
+
+[data-tipo] {
+  color: var(--chip);
+  background: var(--chip-bg);
+}
+[data-tipo="GT"]       { --chip: #1d4ed8; --chip-bg: #e6edfd; }
+[data-tipo="NF"]       { --chip: #6d28d9; --chip-bg: #efe8fd; }
+[data-tipo="GF"]       { --chip: #b45309; --chip-bg: #fdf0dc; }
+[data-tipo="NS"]       { --chip: #0e7490; --chip-bg: #ddf1f6; }
+[data-tipo="DESCARGA"] { --chip: #a81f4d; --chip-bg: #fce7ee; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) [data-tipo="GT"]       { --chip: #8fb3ff; --chip-bg: #16203a; }
+  :root:not([data-tema="claro"]) [data-tipo="NF"]       { --chip: #b79bf7; --chip-bg: #221a38; }
+  :root:not([data-tema="claro"]) [data-tipo="GF"]       { --chip: #eeab5f; --chip-bg: #2e2211; }
+  :root:not([data-tema="claro"]) [data-tipo="NS"]       { --chip: #63c3da; --chip-bg: #10262d; }
+  :root:not([data-tema="claro"]) [data-tipo="DESCARGA"] { --chip: #f191ab; --chip-bg: #33161f; }
+}
+
+:root[data-tema="escuro"] [data-tipo="GT"]       { --chip: #8fb3ff; --chip-bg: #16203a; }
+:root[data-tema="escuro"] [data-tipo="NF"]       { --chip: #b79bf7; --chip-bg: #221a38; }
+:root[data-tema="escuro"] [data-tipo="GF"]       { --chip: #eeab5f; --chip-bg: #2e2211; }
+:root[data-tema="escuro"] [data-tipo="NS"]       { --chip: #63c3da; --chip-bg: #10262d; }
+:root[data-tema="escuro"] [data-tipo="DESCARGA"] { --chip: #f191ab; --chip-bg: #33161f; }
+
+[data-situacao="pendente"]  { color: var(--pendente);  background: var(--pendente-soft); }
+[data-situacao="lancado"] { color: var(--lancado); background: var(--lancado-soft); }
+[data-situacao="neutro"] { color: var(--neutro); background: var(--neutro-soft); }
+
+/* Ícone do botão de tema: só um dos dois fica visível, decidido por CSS. */
+.so-tema-escuro { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .so-tema-claro  { display: none; }
+  :root:not([data-tema="claro"]) .so-tema-escuro { display: block; }
+}
+
+:root[data-tema="escuro"] .so-tema-claro  { display: none; }
+:root[data-tema="escuro"] .so-tema-escuro { display: block; }
+
+/* ------------------------------------- painel suave da entrada e fundo do app */
+
+:root {
+  /* Véu por cima da foto de fundo: quanto mais opaco, mais legível o conteúdo. */
+  --veu: rgb(243 245 240 / 0.45);
+  /* Visibilidade dos brasões de fundo — vale para o do EB e o do 11 CT. */
+  --painel-marca: 0.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --veu: rgb(13 16 11 / 0.58);
+    --painel-marca: 0.5;
+  }
+}
+
+:root[data-tema="escuro"] {
+  --veu: rgb(13 16 11 / 0.58);
+  --painel-marca: 0.5;
+}
+
+/* Tema claro: verde à esquerda (EB), claro à direita (11 CT). */
+.painel-eb {
+  background: linear-gradient(155deg, #adbb99 0%, #93a67c 55%, #83956c 100%);
+}
+
+.painel-ct {
+  background: var(--bg);
+}
+
+/* Tema escuro: os dois lados dividem um fundo só, aplicado no contêiner.
+   Se cada painel tivesse o seu, a emenda entre eles ficaria visível. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .fundo-login {
+    background: linear-gradient(155deg, #47533b 0%, #38422e 55%, #2c3424 100%);
+  }
+  :root:not([data-tema="claro"]) .painel-eb,
+  :root:not([data-tema="claro"]) .painel-ct {
+    background: transparent;
+  }
+}
+
+:root[data-tema="escuro"] .fundo-login {
+  background: linear-gradient(155deg, #47533b 0%, #38422e 55%, #2c3424 100%);
+}
+
+:root[data-tema="escuro"] .painel-eb,
+:root[data-tema="escuro"] .painel-ct {
+  background: transparent;
+}
+
+
+
+/* A foto fica fixa atrás de todo o sistema, atenuada pelo véu.
+   isolation cria o contexto de empilhamento para o z-index negativo
+   ficar atrás do conteúdo, mas ainda à frente do fundo do body. */
+.fundo-sistema {
+  isolation: isolate;
+}
+
+.fundo-sistema::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(var(--veu), var(--veu)),
+    url("/fundo-sistema.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Textos que ficam soltos sobre a foto (títulos de página, paginação, rodapé)
+   ganham um painel translúcido. Sem ele, o texto secundário chega a 1,2:1 de
+   contraste nas partes claras da foto — ilegível. Os cartões já são opacos.
+   A margem negativa compensa o padding, mantendo o alinhamento com os cartões. */
+.fundo-sistema main header,
+.fundo-sistema .sobre-foto {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  margin-inline: -1rem;
+}
+
+
+/* No tema claro o véu clareia a imagem em direção ao branco e lava as cores.
+   A saturação extra devolve o tom sem precisar reduzir o véu, o que
+   comprometeria a leitura do texto por cima. No escuro o véu escurece,
+   a cor se mantém sozinha e nenhum ajuste é necessário. */
+.fundo-sistema::before {
+  filter: saturate(1.75) contrast(1.04);
+}
+
+/* Mesma opacidade do brasão do EB (--painel-marca). A saturação extra
+   compensa o fundo claro, que lava a cor mais do que o painel verde. */
+.marca-dagua {
+  opacity: var(--painel-marca);
+  filter: saturate(1.25);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .fundo-sistema::before {
+    filter: none;
+  }
+  :root:not([data-tema="claro"]) .marca-dagua {
+    filter: none;
+  }
+}
+
+:root[data-tema="escuro"] .fundo-sistema::before {
+  filter: none;
+}
+
+:root[data-tema="escuro"] .marca-dagua {
+  filter: none;
+}
+
+/* Cartão translúcido do login: deixa os brasões aparecerem por trás. O blur
+   suaviza o fundo e evita que detalhe do brasão brigue com o texto. */
+.cartao-vidro {
+  /* O tema claro precisa de mais corpo: sobre o painel verde o texto de apoio
+     cai abaixo do mínimo de contraste com menos que isto. */
+  background: color-mix(in srgb, var(--surface) var(--vidro, 90%), transparent);
+  backdrop-filter: blur(14px);
+  border-color: color-mix(in srgb, var(--border-strong) 60%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .cartao-vidro {
+    --vidro: 84%;
+  }
+}
+
+:root[data-tema="escuro"] .cartao-vidro {
+  --vidro: 84%;
 }
