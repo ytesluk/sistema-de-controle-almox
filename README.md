@@ -1,11 +1,11 @@
-# Controle Almox 11 CT
+# Controle Almox 
 
 Sistema web para a seção de almoxarifado registrar, buscar e conferir os
 documentos que passam pela seção: **GT**, **NF**, **GF**, **NS** e
 **descargas de material** — com a foto ou o PDF do documento anexado.
 
 O ponto central: **os dados ficam no servidor, não no navegador**. Se o
-Sd Tesluk cadastra uma GT na máquina dele, o Sd Fernandes abre o sistema na
+usúario cadastra uma GT na máquina dele, outra pessoa abre o sistema na
 máquina dele e a GT já está lá. Todo mundo vê o mesmo cadastro, e dá para saber
 o que já foi lançado e o que ainda está pendente.
 
@@ -172,33 +172,6 @@ No Agendador de Tarefas do Windows, crie uma tarefa que execute
 `npm run start:rede` na pasta do projeto, com o gatilho "Ao iniciar o
 computador" e a opção "Executar estando o usuário conectado ou não".
 
----
-
-## Publicando uma cópia de demonstração na internet
-
-Serve como portfólio, com **dados fictícios apenas**.
-
-O sistema guarda dados em disco (SQLite + arquivos), então precisa de uma
-hospedagem com **disco persistente** — Render, Railway, Fly.io ou uma VPS.
-**Vercel não serve** para esta versão: o sistema de arquivos é efêmero e o banco
-seria apagado a cada implantação.
-
-Configuração na hospedagem:
-
-- Build: `npm install && npm run build`
-- Start: `npm start`
-- Disco persistente montado em, por exemplo, `/dados`
-- Variáveis de ambiente:
-  - `ALMOX_DATA_DIR=/dados`
-  - `ALMOX_COOKIE_SECURE=true` (a hospedagem serve por HTTPS)
-
-Depois do primeiro deploy, rode `npm run semear -- --reset` no console da
-hospedagem para popular a demonstração.
-
-> **Não publique documentos reais da OM na internet.** Documento de
-> almoxarifado militar, mesmo administrativo, é assunto de norma interna:
-> a instalação real deve ficar na rede do quartel. A cópia na nuvem existe só
-> para demonstrar o sistema, com dados inventados.
 
 ---
 
